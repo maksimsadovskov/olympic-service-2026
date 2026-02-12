@@ -1,0 +1,11 @@
+# Библиотеки для олимпийского сервиса
+# Для автоматического сбора данных из открытых источников и веб-интерфейса
+
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+flask>=3.0.0
+
+# Установка:
+# pip install -r requirements_olympic.txt
+# или
+# python -m pip install -r requirements_olympic.txt

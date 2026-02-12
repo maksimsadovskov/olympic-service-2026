@@ -1,0 +1,76 @@
+{
+  "medals": [
+    {
+      "athlete_name": "Марко Одди",
+      "sport": "Горнолыжный спорт",
+      "medal_place": 1,
+      "award_date": "2026-02-08",
+      "country": "Италия"
+    },
+    {
+      "athlete_name": "София Галья",
+      "sport": "Фигурное катание",
+      "medal_place": 2,
+      "award_date": "2026-02-09",
+      "country": "Италия"
+    },
+    {
+      "athlete_name": "Алессандро Питти",
+      "sport": "Биатлон",
+      "medal_place": 3,
+      "award_date": "2026-02-10",
+      "country": "Италия"
+    },
+    {
+      "athlete_name": "Анна Шмидт",
+      "sport": "Лыжные гонки",
+      "medal_place": 1,
+      "award_date": "2026-02-11",
+      "country": "Германия"
+    },
+    {
+      "athlete_name": "Эрик Ларсен",
+      "sport": "Хоккей",
+      "medal_place": 2,
+      "award_date": "2026-02-12",
+      "country": "Швеция"
+    }
+  ],
+  "disqualifications": [
+    {
+      "athlete_name": "Томас Мюллер",
+      "sport": "Сноуборд",
+      "disqualification_date": "2026-02-07",
+      "reason": "Положительный тест на допинг"
+    },
+    {
+      "athlete_name": "Лука Росси",
+      "sport": "Конькобежный спорт",
+      "disqualification_date": "2026-02-09",
+      "reason": "Нарушение правил соревнований"
+    }
+  ],
+  "injuries": [
+    {
+      "athlete_name": "Мария Конти",
+      "sport": "Фристайл",
+      "injury_date": "2026-02-08",
+      "injury_description": "Растяжение связок колена",
+      "status": "inactive"
+    },
+    {
+      "athlete_name": "Джованни Феррари",
+      "sport": "Бобслей",
+      "injury_date": "2026-02-10",
+      "injury_description": "Перелом руки",
+      "status": "inactive"
+    },
+    {
+      "athlete_name": "Эмили Браун",
+      "sport": "Скелетон",
+      "injury_date": "2026-02-11",
+      "injury_description": "Травма спины",
+      "status": "inactive"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Олимпийский сервис{% endblock %}
+
+{% block content %}
+<h2>Добро пожаловать в Олимпийский сервис! 🏅</h2>
+<p style="margin: 20px 0; font-size: 1.1em; color: #6c757d;">
+    Система для сбора и анализа данных о Зимней Олимпиаде в Италии 2026
+</p>
+
+<!-- Статистика -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_medals }}</h3>
+        <p>Медалей</p>
+        <a href="/medals" class="btn" style="background: rgba(255,255,255,0.2); margin-top: 15px;">Просмотр</a>
+    </div>
+    
+    <div class="stat-card">
+        <h3>{{ total_dq }}</h3>
+        <p>Дисквалификаций</p>
+        <a href="/disqualifications" class="btn" style="background: rgba(255,255,255,0.2); margin-top: 15px;">Просмотр</a>
+    </div>
+    
+    <div class="stat-card">
+        <h3>{{ total_injuries }}</h3>
+        <p>Травм</p>
+        <a href="/injuries" class="btn" style="background: rgba(255,255,255,0.2); margin-top: 15px;">Просмотр</a>
+    </div>
+    
+    <div class="stat-card">
+        <h3>📊</h3>
+        <p>Статистика</p>
+        <a href="/statistics" class="btn" style="background: rgba(255,255,255,0.2); margin-top: 15px;">Просмотр</a>
+    </div>
+</div>
+
+<!-- Последние медали -->
+{% if recent_medals %}
+<div style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 12px;">
+    <h3 style="margin-bottom: 15px;">🏅 Последние медали:</h3>
+    <table style="width: 100%; margin-top: 15px;">
+        <thead>
+            <tr>
+                <th>Спортсмен</th>
+                <th>Вид спорта</th>
+                <th>Место</th>
+                <th>Страна</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for medal in recent_medals %}
+            <tr>
+                <td><strong>{{ medal[0] }}</strong></td>
+                <td>{{ medal[1] }}</td>
+                <td>
+                    {% if medal[2] == 1 %}
+                        <span class="medal-gold">🥇</span>
+                    {% elif medal[2] == 2 %}
+                        <span class="medal-silver">🥈</span>
+                    {% else %}
+                        <span class="medal-bronze">🥉</span>
+                    {% endif %}
+                </td>
+                <td>{{ medal[4] }}</td>
+                <td>{{ medal[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/medals" class="btn" style="margin-top: 15px;">Показать все медали →</a>
+</div>
+{% endif %}
+
+<!-- Топ стран -->
+{% if top_countries %}
+<div style="margin-top: 20px; padding: 25px; background: #f8f9fa; border-radius: 12px;">
+    <h3 style="margin-bottom: 15px;">📊 Топ стран по медалям:</h3>
+    <table style="width: 100%; margin-top: 15px;">
+        <thead>
+            <tr>
+                <th>Страна</th>
+                <th>🥇</th>
+                <th>🥈</th>
+                <th>🥉</th>
+                <th>Всего</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for country, gold, silver, bronze, total in top_countries %}
+            <tr>
+                <td><strong>{{ country }}</strong></td>
+                <td class="medal-gold">{{ gold }}</td>
+                <td class="medal-silver">{{ silver }}</td>
+                <td class="medal-bronze">{{ bronze }}</td>
+                <td><strong>{{ total }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/statistics" class="btn" style="margin-top: 15px;">Вся статистика →</a>
+</div>
+{% endif %}
+
+<!-- Быстрые действия -->
+<div style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 12px;">
+    <h3 style="margin-bottom: 15px;">Быстрые действия:</h3>
+    <div class="quick-actions">
+        <a href="/add_medal" class="btn-action">➕ Добавить медаль</a>
+        <a href="/add_disqualification" class="btn-action">➕ Добавить дисквалификацию</a>
+        <a href="/add_injury" class="btn-action">➕ Добавить травму</a>
+    </div>
+</div>
+{% endblock %}

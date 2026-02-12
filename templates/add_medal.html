@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить медаль - Олимпийский сервис{% endblock %}
+
+{% block content %}
+<h2>➕ Добавить медаль</h2>
+
+<form method="POST" style="max-width: 600px; margin-top: 20px;">
+    <div class="form-group">
+        <label for="athlete_name">Имя спортсмена *</label>
+        <input type="text" id="athlete_name" name="athlete_name" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="sport">Вид спорта *</label>
+        <input type="text" id="sport" name="sport" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="medal_place">Место *</label>
+        <select id="medal_place" name="medal_place" required>
+            <option value="">Выберите место</option>
+            <option value="1">🥇 1 место (Золото)</option>
+            <option value="2">🥈 2 место (Серебро)</option>
+            <option value="3">🥉 3 место (Бронза)</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="country">Страна *</label>
+        <input type="text" id="country" name="country" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="award_date">Дата получения награды *</label>
+        <input type="date" id="award_date" name="award_date" value="2026-02-10" min="2026-02-06" max="2026-02-22" required>
+        <small style="color: #6c757d; display: block; margin-top: 5px;">Период олимпиады: 6-22 февраля 2026</small>
+    </div>
+    
+    <button type="submit" class="btn">Добавить медаль</button>
+    <a href="/medals" class="btn" style="background: #6c757d; margin-left: 10px;">Отмена</a>
+</form>
+{% endblock %}

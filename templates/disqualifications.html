@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Дисквалификации - Олимпийский сервис{% endblock %}
+
+{% block content %}
+<h2>❌ Дисквалификации</h2>
+
+<a href="/add_disqualification" class="btn">➕ Добавить дисквалификацию</a>
+
+{% if disqualifications %}
+<table>
+    <thead>
+        <tr>
+            <th>Спортсмен</th>
+            <th>Вид спорта</th>
+            <th>Дата</th>
+            <th>Причина</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dq in disqualifications %}
+        <tr>
+            <td><strong>{{ dq[0] }}</strong></td>
+            <td>{{ dq[1] }}</td>
+            <td>{{ dq[2] }}</td>
+            <td>{{ dq[3] or 'Не указана' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="margin-top: 20px; color: #6c757d; font-size: 1.1em;">Пока нет дисквалификаций.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Травмы - Олимпийский сервис{% endblock %}
+
+{% block content %}
+<h2>🏥 Травмы</h2>
+
+<a href="/add_injury" class="btn">➕ Добавить травму</a>
+
+{% if injuries %}
+<table>
+    <thead>
+        <tr>
+            <th>Спортсмен</th>
+            <th>Вид спорта</th>
+            <th>Дата</th>
+            <th>Описание</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for injury in injuries %}
+        <tr>
+            <td><strong>{{ injury[0] }}</strong></td>
+            <td>{{ injury[1] }}</td>
+            <td>{{ injury[2] }}</td>
+            <td>{{ injury[3] or 'Не указано' }}</td>
+            <td>
+                {% if injury[4] == 'inactive' %}
+                    <span style="color: #dc3545;">❌ Не выступает</span>
+                {% else %}
+                    <span style="color: #28a745;">✅ Выступает</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="margin-top: 20px; color: #6c757d; font-size: 1.1em;">Пока нет травм.</p>
+{% endif %}
+{% endblock %}
